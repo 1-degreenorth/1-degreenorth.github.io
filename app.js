@@ -1,9 +1,9 @@
 
 // Indicative reference rates checked 21 Dec 2026 (MAS noon for USD/EUR/GBP/CNY/JPY/MYR).
-const RATES={SGD:1,USD:0.7679,EUR:0.7189,GBP:0.6007,JPY:124.21,CNY:5.1493,HKD:5.99,AUD:1.1877,MYR:3.217,THB:24.8};
-const SYMBOLS={SGD:'S$',USD:'US$',EUR:'€',GBP:'£',JPY:'¥',CNY:'¥',HKD:'HK$',AUD:'A$',MYR:'RM',THB:'฿'};
+const RATES={SGD:1,USD:0.7679,EUR:0.7189,GBP:0.6007,JPY:124.21,CNY:5.1493,HKD:5.99,AUD:1.1877,MYR:3.217,THB:24.8,VND:20200,IDR:12800,PHP:49.3,BND:1,KHR:4050,LAK:21500,MMK:2100,TWD:24.6,KRW:1120,INR:68.5,LKR:232,BDT:94,NPR:110,AED:2.82,QAR:2.80,SAR:2.88};
+const SYMBOLS={SGD:'S$',USD:'US$',EUR:'€',GBP:'£',JPY:'¥',CNY:'¥',HKD:'HK$',AUD:'A$',MYR:'RM',THB:'฿',VND:'₫',IDR:'Rp',PHP:'₱',BND:'B$',KHR:'៛',LAK:'₭',MMK:'K',TWD:'NT$',KRW:'₩',INR:'₹',LKR:'Rs',BDT:'৳',NPR:'Rs',AED:'د.إ',QAR:'ر.ق',SAR:'ر.س'};
 let currency=localStorage.getItem('north-currency')||'SGD';
-function fmt(sgd){const v=sgd*(RATES[currency]||1);const dec=['JPY','CNY','THB'].includes(currency)?0:2;return SYMBOLS[currency]+v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function fmt(sgd){const v=sgd*(RATES[currency]||1);const dec=['JPY','CNY','THB','VND','IDR','KHR','LAK','MMK','TWD','KRW','INR','LKR','BDT','NPR'].includes(currency)?0:2;return SYMBOLS[currency]+v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});}
 function applyCurrency(){document.querySelectorAll('[data-currency]').forEach(s=>s.value=currency);document.querySelectorAll('[data-currency-label]').forEach(e=>e.textContent=currency);
 document.querySelectorAll('[data-price-sgd]').forEach(e=>{if(e.classList.contains('price'))e.textContent=fmt(parseFloat(e.dataset.priceSgd));});renderCart();}
 document.querySelectorAll('[data-currency]').forEach(s=>s.addEventListener('change',()=>{currency=s.value;localStorage.setItem('north-currency',currency);applyCurrency();}));
@@ -27,4 +27,13 @@ const google=document.querySelector('[data-google]');if(google)google.addEventLi
 const cookieBtn=document.querySelector('[data-cookie-save]');
 if(cookieBtn)cookieBtn.addEventListener('click',()=>{localStorage.setItem('north-cookies',JSON.stringify({analytics:document.querySelector('[data-cookie-analytics]').checked,marketing:document.querySelector('[data-cookie-marketing]').checked}));
 document.querySelector('[data-cookie-note]').textContent='Preferences saved in this browser.';});
-updateCount();applyCurrency();
+const LOCALES={SG:{flag:'🇸🇬',country:'Singapore',lang:'English',currency:'SGD',dial:'+65'},MY:{flag:'🇲🇾',country:'Malaysia',lang:'Bahasa Melayu',currency:'MYR',dial:'+60'},TH:{flag:'🇹🇭',country:'Thailand',lang:'ไทย',currency:'THB',dial:'+66'},VN:{flag:'🇻🇳',country:'Vietnam',lang:'Tiếng Việt',currency:'VND',dial:'+84'},ID:{flag:'🇮🇩',country:'Indonesia',lang:'Bahasa Indonesia',currency:'IDR',dial:'+62'},PH:{flag:'🇵🇭',country:'Philippines',lang:'Filipino',currency:'PHP',dial:'+63'},BN:{flag:'🇧🇳',country:'Brunei',lang:'Bahasa Melayu',currency:'BND',dial:'+673'},KH:{flag:'🇰🇭',country:'Cambodia',lang:'ខ្មែរ',currency:'KHR',dial:'+855'},LA:{flag:'🇱🇦',country:'Laos',lang:'ລາວ',currency:'LAK',dial:'+856'},MM:{flag:'🇲🇲',country:'Myanmar',lang:'မြန်မာ',currency:'MMK',dial:'+95'},HK:{flag:'🇭🇰',country:'Hong Kong',lang:'繁體中文',currency:'HKD',dial:'+852'},TW:{flag:'🇹🇼',country:'Taiwan',lang:'繁體中文',currency:'TWD',dial:'+886'},CN:{flag:'🇨🇳',country:'China',lang:'简体中文',currency:'CNY',dial:'+86'},JP:{flag:'🇯🇵',country:'Japan',lang:'日本語',currency:'JPY',dial:'+81'},KR:{flag:'🇰🇷',country:'South Korea',lang:'한국어',currency:'KRW',dial:'+82'},IN:{flag:'🇮🇳',country:'India',lang:'हिन्दी',currency:'INR',dial:'+91'},LK:{flag:'🇱🇰',country:'Sri Lanka',lang:'සිංහල',currency:'LKR',dial:'+94'},BD:{flag:'🇧🇩',country:'Bangladesh',lang:'বাংলা',currency:'BDT',dial:'+880'},NP:{flag:'🇳🇵',country:'Nepal',lang:'नेपाली',currency:'NPR',dial:'+977'},AE:{flag:'🇦🇪',country:'United Arab Emirates',lang:'العربية',currency:'AED',dial:'+971'},QA:{flag:'🇶🇦',country:'Qatar',lang:'العربية',currency:'QAR',dial:'+974'},SA:{flag:'🇸🇦',country:'Saudi Arabia',lang:'العربية',currency:'SAR',dial:'+966'}};
+
+function applyLocale(code){const loc=LOCALES[code]||LOCALES.SG;localStorage.setItem('north-locale',code);
+document.querySelectorAll('[data-locale]').forEach(s=>s.value=code);
+document.querySelectorAll('[data-locale-flag]').forEach(e=>e.textContent=loc.flag);
+document.querySelectorAll('[data-locale-lang]').forEach(e=>e.textContent=loc.lang==='English'?'English':loc.lang+' | English');
+currency=loc.currency;localStorage.setItem('north-currency',currency);applyCurrency();}
+document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
+document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?'Show':'Hide';}));
+updateCount();applyLocale(localStorage.getItem('north-locale')||'SG');
