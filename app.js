@@ -10,10 +10,10 @@ document.querySelectorAll('[data-currency]').forEach(s=>s.addEventListener('chan
 function getCart(){try{return JSON.parse(localStorage.getItem('north-cart')||'[]')}catch{return[]}}
 function setCart(c){localStorage.setItem('north-cart',JSON.stringify(c));updateCount();renderCart();}
 function updateCount(){const n=getCart().reduce((a,i)=>a+i.qty,0);document.querySelectorAll('[data-cart-count]').forEach(e=>{e.textContent=n;e.hidden=n===0;});}
-document.querySelectorAll('[data-add-to-cart]').forEach(b=>b.addEventListener('click',()=>{const c=getCart();const f=c.find(i=>i.name===b.dataset.name);if(f)f.qty++;else c.push({name:b.dataset.name,price:parseFloat(b.dataset.priceSgd),qty:1});setCart(c);b.textContent='Added to Cart';setTimeout(()=>b.textContent='Add to Cart',1400);}));
+document.querySelectorAll('[data-add-to-cart]').forEach(b=>b.addEventListener('click',()=>{const c=getCart();const f=c.find(i=>i.name===b.dataset.name);if(f)f.qty++;else c.push({name:b.dataset.name,price:parseFloat(b.dataset.priceSgd),qty:1});setCart(c);b.textContent=tr('Added to Cart');setTimeout(()=>b.textContent=tr('Add to Cart'),1400);}));
 function renderCart(){const box=document.getElementById('cart-items');if(!box)return;const c=getCart();
-if(!c.length){box.innerHTML='<p class="muted">Your cart is empty.</p>';}
-else box.innerHTML=c.map((i,idx)=>`<div class="cart-row"><div><strong>${i.name}</strong><div class="muted">Qty ${i.qty}</div><button class="remove" data-remove="${idx}">Remove</button></div><div>${fmt(i.price*i.qty)}</div></div>`).join('');
+if(!c.length){box.innerHTML='<p class="muted">'+tr('Your cart is empty.')+'</p>';}
+else box.innerHTML=c.map((i,idx)=>`<div class="cart-row"><div><strong>${i.name}</strong><div class="muted">${tr('Qty')} ${i.qty}</div><button class="remove" data-remove="${idx}">${tr('Remove')}</button></div><div>${fmt(i.price*i.qty)}</div></div>`).join('');
 box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const c=getCart();c.splice(+b.dataset.remove,1);setCart(c);}));
 const total=c.reduce((a,i)=>a+i.price*i.qty,0);const el=document.getElementById('cart-subtotal');if(el)el.textContent=fmt(total);}
 const search=document.getElementById('search-input');
@@ -22,18 +22,22 @@ document.getElementById('search-status').textContent=q?`${n} result${n===1?'':'s
 document.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===t));
 document.querySelectorAll('[data-account-form]').forEach(f=>f.hidden=f.dataset.accountForm!==t.dataset.tab);}));
 const note=document.querySelector('[data-account-note]');
-document.querySelectorAll('[data-account-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(note)note.textContent='Preview only: accounts open at launch in 2027. Nothing was sent or stored.';f.reset();}));
-const google=document.querySelector('[data-google]');if(google)google.addEventListener('click',()=>{if(note)note.textContent='Google sign-in will be connected securely at launch in 2027. It is not active on this preview.';});
+document.querySelectorAll('[data-account-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(note)note.textContent=tr('Preview only: accounts open at launch in 2027. Nothing was sent or stored.');f.reset();}));
+const google=document.querySelector('[data-google]');if(google)google.addEventListener('click',()=>{if(note)note.textContent=tr('Google sign-in will be connected securely at launch in 2027. It is not active on this preview.');});
 const cookieBtn=document.querySelector('[data-cookie-save]');
 if(cookieBtn)cookieBtn.addEventListener('click',()=>{localStorage.setItem('north-cookies',JSON.stringify({analytics:document.querySelector('[data-cookie-analytics]').checked,marketing:document.querySelector('[data-cookie-marketing]').checked}));
-document.querySelector('[data-cookie-note]').textContent='Preferences saved in this browser.';});
+document.querySelector('[data-cookie-note]').textContent=tr('Preferences saved in this browser.');});
 const LOCALES={SG:{flag:'🇸🇬',country:'Singapore',lang:'English',currency:'SGD',langCode:'en',dial:'+65'},MY:{flag:'🇲🇾',country:'Malaysia',lang:'Bahasa Melayu',currency:'MYR',langCode:'ms',dial:'+60'},TH:{flag:'🇹🇭',country:'Thailand',lang:'ไทย',currency:'THB',langCode:'th',dial:'+66'},VN:{flag:'🇻🇳',country:'Vietnam',lang:'Tiếng Việt',currency:'VND',langCode:'vi',dial:'+84'},ID:{flag:'🇮🇩',country:'Indonesia',lang:'Bahasa Indonesia',currency:'IDR',langCode:'id',dial:'+62'},PH:{flag:'🇵🇭',country:'Philippines',lang:'Filipino',currency:'PHP',langCode:'tl',dial:'+63'},BN:{flag:'🇧🇳',country:'Brunei',lang:'Bahasa Melayu',currency:'BND',langCode:'ms',dial:'+673'},KH:{flag:'🇰🇭',country:'Cambodia',lang:'ខ្មែរ',currency:'KHR',langCode:'km',dial:'+855'},LA:{flag:'🇱🇦',country:'Laos',lang:'ລາວ',currency:'LAK',langCode:'lo',dial:'+856'},MM:{flag:'🇲🇲',country:'Myanmar',lang:'မြန်မာ',currency:'MMK',langCode:'my',dial:'+95'},HK:{flag:'🇭🇰',country:'Hong Kong',lang:'繁體中文',currency:'HKD',langCode:'zh-Hant',dial:'+852'},TW:{flag:'🇹🇼',country:'Taiwan',lang:'繁體中文',currency:'TWD',langCode:'zh-Hant',dial:'+886'},CN:{flag:'🇨🇳',country:'China',lang:'简体中文',currency:'CNY',langCode:'zh-Hans',dial:'+86'},JP:{flag:'🇯🇵',country:'Japan',lang:'日本語',currency:'JPY',langCode:'ja',dial:'+81'},KR:{flag:'🇰🇷',country:'South Korea',lang:'한국어',currency:'KRW',langCode:'ko',dial:'+82'},IN:{flag:'🇮🇳',country:'India',lang:'हिन्दी',currency:'INR',langCode:'hi',dial:'+91'},AE:{flag:'🇦🇪',country:'United Arab Emirates',lang:'العربية',currency:'AED',langCode:'ar',dial:'+971'},QA:{flag:'🇶🇦',country:'Qatar',lang:'العربية',currency:'QAR',langCode:'ar',dial:'+974'},SA:{flag:'🇸🇦',country:'Saudi Arabia',lang:'العربية',currency:'SAR',langCode:'ar',dial:'+966'}};
 
-let textNodes=null;
+let textNodes=null;let currentLang='en';let originalTitle=document.title;let placeholders=null;
+function tr(s){const d=(window.NORTH_I18N||{})[currentLang]||{};return d[s]||s;}
 function translatePage(lang){const dict=(window.NORTH_I18N||{})[lang]||{};
 if(!textNodes){textNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement&&!['SCRIPT','STYLE','SELECT','OPTION'].includes(n.parentElement.tagName))textNodes.push([n,n.nodeValue]);}}
 textNodes.forEach(([node,original])=>{const key=original.trim();node.nodeValue=dict[key]?original.replace(key,dict[key]):original;});
-document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';}
+currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+if(!placeholders){placeholders=[...document.querySelectorAll('[placeholder]')].map(e=>[e,e.placeholder]);}
+placeholders.forEach(([e,original])=>{e.placeholder=dict[original]||original;});
+const titleKey=originalTitle.replace(' · 1° NORTH','');document.title=(dict[titleKey]||titleKey)+' · 1° NORTH';renderCart();}
 function applyLocale(code){const loc=LOCALES[code]||LOCALES.SG;localStorage.setItem('north-locale',code);
 document.querySelectorAll('[data-locale]').forEach(s=>s.value=code);
 document.querySelectorAll('[data-locale-flag]').forEach(e=>e.textContent=loc.flag);
@@ -42,5 +46,5 @@ if(loc.langCode!=='en'){const en=document.createElement('option');en.value='en';
 currency=loc.currency;localStorage.setItem('north-currency',currency);applyCurrency();translatePage(loc.langCode);}
 document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
 document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>translatePage(s.value)));
-document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?'Show':'Hide';}));
+document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?tr('Show'):tr('Hide');}));
 updateCount();applyLocale(localStorage.getItem('north-locale')||'SG');

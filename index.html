@@ -173,7 +173,7 @@
 <script>
   document.getElementById('newsletter-form').addEventListener('submit', function (event) {
     event.preventDefault();
-    document.getElementById('newsletter-note').textContent = 'Thank you — the newsletter opens at launch in 2027. No email was sent or stored by this preview page.';
+    document.getElementById('newsletter-note').textContent = (window.NORTH_I18N&&window.NORTH_I18N[document.documentElement.lang]&&window.NORTH_I18N[document.documentElement.lang]['Thank you — the newsletter opens at launch in 2027. No email was sent or stored by this preview page.'])||'Thank you — the newsletter opens at launch in 2027. No email was sent or stored by this preview page.';
     event.target.reset();
   });
 </script>
