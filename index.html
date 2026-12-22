@@ -69,6 +69,7 @@
   @media(max-width:700px){.cover{min-height:100svh}.cover img{object-position:68% center}.cover h1{font-size:42px}.cover-copy{bottom:5vh;padding:0 16px}.cover-links{gap:16px;font-size:12px}.foot-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}}
 {display:flex;gap:18px;align-items:center} a{display:inline-flex;margin:0} svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.locale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.locale select{background:#000;color:#fff;border:0;font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;max-width:230px}
 .socials{display:flex;gap:18px;align-items:center}.socials a{display:inline-flex;margin:0}.socials svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.locale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.locale select{background:#000;color:#fff;border:0;font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;max-width:230px}
+.rain{position:relative;margin:84px calc(50% - 50vw);min-height:78vh;color:#fff;overflow:hidden;background:#111}.rain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}.rain-copy{position:relative;z-index:2;max-width:1240px;margin:auto;padding:12vh 28px}.rain h2{font-size:clamp(38px,6vw,72px);font-weight:300;line-height:1.08;margin:18px 0}.rain p{max-width:440px;line-height:1.75;font-weight:300}.eyebrow.light{color:rgba(255,255,255,.75)}@media(max-width:700px){.rain{min-height:82svh}.rain img{object-position:72% center}.rain-copy{padding:10vh 18px}}
 </style>
 </head>
 <body>
@@ -105,11 +106,12 @@
   <div class="categories">
     <a class="cat women" id="women" href="women.html"><small>Collection</small><h3>Women</h3><p>Soft crew necks in washed, everyday colours.</p></a>
     <a class="cat men" id="men" href="men.html"><small>Collection</small><h3>Men</h3><p>Clean front, small chest mark, straight hem.</p></a>
-    <a class="cat children" id="children" href="children.html"><small>Coming 2027</small><h3>Children</h3><p>A smaller version of the same soft tee is in preparation.</p></a>
+    <a class="cat children" style="background-image:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05)),url(children-models.webp);background-size:cover;background-position:center top" id="children" href="children.html"><small>Coming 2027</small><h3>Children</h3><p>A smaller version of the same soft tee is in preparation.</p></a>
     <a class="cat unisex" id="unisex" href="unisex.html"><small>Collection</small><h3>Unisex</h3><p>One relaxed fit, made to be shared.</p></a>
   </div>
 
-  <section class="story" id="story">
+  <section class="rain"><img src="rain.webp" alt="Model in bone sweater against dark background"><div class="rain-copy"><p class="eyebrow light">Cooler Days</p><h2>Soft Layers for<br>Cooler Days</h2><p>A soft knitted sweater for air-conditioned days and cooler evenings — in preparation for 2027.</p></div></section>
+<section class="story" id="story">
     <div><h2>The idea</h2><p>Singapore sits one degree north of the equator. 1° NORTH is designed there — for ordinary days across Asia. Work, kopi, weekends, travel. Just a really good t-shirt.</p></div>
     <div><h2>The finish</h2><p>Ribbed crew neck that keeps its shape, straight hem, shoulder tape and double-needle hems. A small embroidered chest mark. Restraint is the luxury.</p></div>
     <div><h2>Coming 2027</h2><p>Our first collection is in preparation for women, men, children and unisex wear. This page is a preview — no orders are taken here yet. Shipping within Asia first. <a href="shipping.html">Shipping details</a>.</p></div>
