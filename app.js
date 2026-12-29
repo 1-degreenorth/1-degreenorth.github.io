@@ -47,4 +47,21 @@ currency=loc.currency;localStorage.setItem('north-currency',currency);applyCurre
 document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
 document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>translatePage(s.value)));
 document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?tr('Show'):tr('Hide');}));
-updateCount();applyLocale(localStorage.getItem('north-locale')||'SG');
+updateCount();
+const storedLocale=localStorage.getItem('north-locale')||'SG';
+applyLocale(storedLocale);
+(function detectCountry(){
+  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+  const tzMap={'Asia/Singapore':'SG','Asia/Kuala_Lumpur':'MY','Asia/Bangkok':'TH','Asia/Ho_Chi_Minh':'VN','Asia/Jakarta':'ID','Asia/Makassar':'ID','Asia/Jayapura':'ID','Asia/Manila':'PH','Asia/Brunei':'BN','Asia/Phnom_Penh':'KH','Asia/Vientiane':'LA','Asia/Yangon':'MM','Asia/Hong_Kong':'HK','Asia/Taipei':'TW','Asia/Shanghai':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Kolkata':'IN','Asia/Dubai':'AE','Asia/Qatar':'QA','Asia/Riyadh':'SA'};
+  function useDetected(code){
+    if(!code||!LOCALES[code])return;
+    const lastDetected=localStorage.getItem('north-detected-country');
+    localStorage.setItem('north-detected-country',code);
+    // New country (or first visit): default to that country's language + currency.
+    // Same country as last visit: respect any manual choice the visitor made.
+    if(lastDetected!==code)applyLocale(code);
+  }
+  // IP country is the primary signal; device timezone is the fallback if lookup fails.
+  fetch('https://ipwho.is/',{cache:'no-store'}).then(r=>r.json()).then(d=>useDetected(d&&d.country_code)).catch(()=>useDetected(tzMap[tz]));
+  setTimeout(()=>{if(!localStorage.getItem('north-detected-country'))useDetected(tzMap[tz]);},3500);
+})();
