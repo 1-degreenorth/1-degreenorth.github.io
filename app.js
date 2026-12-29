@@ -42,10 +42,10 @@ function applyLocale(code,keepCurrency){const loc=LOCALES[code]||LOCALES.SG;loca
 document.querySelectorAll('[data-locale]').forEach(s=>s.value=code);
 document.querySelectorAll('[data-locale-flag]').forEach(e=>e.textContent=loc.flag);
 document.querySelectorAll('[data-language]').forEach(s=>{s.innerHTML='';const local=document.createElement('option');local.value=loc.langCode;local.textContent=loc.lang;s.appendChild(local);
-if(loc.langCode!=='en'){const en=document.createElement('option');en.value='en';en.textContent='English';s.appendChild(en);}s.value=loc.langCode;});
-if(!keepCurrency){currency=loc.currency;localStorage.setItem('north-currency',currency);localStorage.removeItem('north-currency-manual');}else{currency=localStorage.getItem('north-currency')||loc.currency;}applyCurrency();translatePage(loc.langCode);}
+if(loc.langCode!=='en'){const en=document.createElement('option');en.value='en';en.textContent='English';s.appendChild(en);}const manualLang=localStorage.getItem('north-language');s.value=(manualLang&&[...s.options].some(o=>o.value===manualLang))?manualLang:loc.langCode;});
+if(!keepCurrency){currency=loc.currency;localStorage.setItem('north-currency',currency);localStorage.removeItem('north-currency-manual');}else{currency=localStorage.getItem('north-currency')||loc.currency;}applyCurrency();const manualLang=localStorage.getItem('north-language');translatePage((manualLang&&(manualLang==='en'||manualLang===loc.langCode))?manualLang:loc.langCode);}
 document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
-document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>translatePage(s.value)));
+document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>{localStorage.setItem('north-language',s.value);document.querySelectorAll('[data-language]').forEach(x=>x.value=s.value);translatePage(s.value);}));
 document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?tr('Show'):tr('Hide');}));
 updateCount();
 const storedLocale=localStorage.getItem('north-locale')||'SG';
