@@ -6,7 +6,7 @@ let currency=localStorage.getItem('north-currency')||'SGD';
 function fmt(sgd){const v=sgd*(RATES[currency]||1);const dec=['JPY','CNY','THB','VND','IDR','KHR','LAK','MMK','TWD','KRW','INR','LKR','BDT','NPR'].includes(currency)?0:2;return SYMBOLS[currency]+v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});}
 function applyCurrency(){document.querySelectorAll('[data-currency]').forEach(s=>s.value=currency);document.querySelectorAll('[data-currency]').forEach(s=>{if(![...s.options].some(o=>o.value===currency)){const o=document.createElement('option');o.value=currency;o.textContent=currency;s.appendChild(o);}s.value=currency;});document.querySelectorAll('[data-currency-label]').forEach(e=>e.textContent=(SYMBOLS[currency]||'')+' '+currency);
 document.querySelectorAll('[data-price-sgd]').forEach(e=>{if(e.classList.contains('price'))e.textContent=fmt(parseFloat(e.dataset.priceSgd));});renderCart();}
-document.querySelectorAll('[data-currency]').forEach(s=>s.addEventListener('change',()=>{currency=s.value;localStorage.setItem('north-currency',currency);applyCurrency();}));
+document.querySelectorAll('[data-currency]').forEach(s=>s.addEventListener('change',()=>{currency=s.value;localStorage.setItem('north-currency',currency);localStorage.setItem('north-currency-manual','1');applyCurrency();}));
 function getCart(){try{return JSON.parse(localStorage.getItem('north-cart')||'[]')}catch{return[]}}
 function setCart(c){localStorage.setItem('north-cart',JSON.stringify(c));updateCount();renderCart();}
 function updateCount(){const n=getCart().reduce((a,i)=>a+i.qty,0);document.querySelectorAll('[data-cart-count]').forEach(e=>{e.textContent=n;e.hidden=n===0;});}
@@ -38,18 +38,18 @@ currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir
 if(!placeholders){placeholders=[...document.querySelectorAll('[placeholder]')].map(e=>[e,e.placeholder]);}
 placeholders.forEach(([e,original])=>{e.placeholder=dict[original]||original;});
 const titleKey=originalTitle.replace(' · 1° NORTH','');document.title=(dict[titleKey]||titleKey)+' · 1° NORTH';renderCart();}
-function applyLocale(code){const loc=LOCALES[code]||LOCALES.SG;localStorage.setItem('north-locale',code);
+function applyLocale(code,keepCurrency){const loc=LOCALES[code]||LOCALES.SG;localStorage.setItem('north-locale',code);
 document.querySelectorAll('[data-locale]').forEach(s=>s.value=code);
 document.querySelectorAll('[data-locale-flag]').forEach(e=>e.textContent=loc.flag);
 document.querySelectorAll('[data-language]').forEach(s=>{s.innerHTML='';const local=document.createElement('option');local.value=loc.langCode;local.textContent=loc.lang;s.appendChild(local);
 if(loc.langCode!=='en'){const en=document.createElement('option');en.value='en';en.textContent='English';s.appendChild(en);}s.value=loc.langCode;});
-currency=loc.currency;localStorage.setItem('north-currency',currency);applyCurrency();translatePage(loc.langCode);}
+if(!keepCurrency){currency=loc.currency;localStorage.setItem('north-currency',currency);localStorage.removeItem('north-currency-manual');}else{currency=localStorage.getItem('north-currency')||loc.currency;}applyCurrency();translatePage(loc.langCode);}
 document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
 document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>translatePage(s.value)));
 document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?tr('Show'):tr('Hide');}));
 updateCount();
 const storedLocale=localStorage.getItem('north-locale')||'SG';
-applyLocale(storedLocale);
+applyLocale(storedLocale,localStorage.getItem('north-currency-manual')==='1');
 (function detectCountry(){
   const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
   const tzMap={'Asia/Singapore':'SG','Asia/Kuala_Lumpur':'MY','Asia/Bangkok':'TH','Asia/Ho_Chi_Minh':'VN','Asia/Jakarta':'ID','Asia/Makassar':'ID','Asia/Jayapura':'ID','Asia/Manila':'PH','Asia/Brunei':'BN','Asia/Phnom_Penh':'KH','Asia/Vientiane':'LA','Asia/Yangon':'MM','Asia/Hong_Kong':'HK','Asia/Taipei':'TW','Asia/Shanghai':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Kolkata':'IN','Asia/Dubai':'AE','Asia/Qatar':'QA','Asia/Riyadh':'SA'};
