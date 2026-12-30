@@ -68,3 +68,4 @@ body{background:#fff}.announce{background:#111;color:#fff;text-align:center;font
 
 /* TM only in top panel header brand */
 .site-header .wordmark::after{content:"™";font-size:.34em;font-weight:600;letter-spacing:0;vertical-align:super;line-height:0;margin-left:-.32em}
+@media(max-width:900px){.site-header:not(:has(.menu-btn)){grid-template-columns:1fr auto}}
