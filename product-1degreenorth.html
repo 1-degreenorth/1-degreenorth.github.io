@@ -41,7 +41,7 @@ main summary{cursor:pointer}
 <a class="icon-link cart-link" href="cart.html" aria-label="Cart" title="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 12.2a1.8 1.8 0 0 0 1.8 1.4h8.9a1.8 1.8 0 0 0 1.8-1.4L21.5 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span class="cart-count" data-cart-count hidden>0</span></a></div>
 </header>
 <main>
-<div id="gallery"><img id="gallery-img" src="regular-1degreenorth-black.webp" alt="Regular Tee x 1degreenorth"></div>
+<div id="gallery"><img id="gallery-img" src="regular-1degreenorth-black-v2.webp" alt="Regular Tee x 1degreenorth"></div>
 <div class="colours">
 <button type="button" data-colour="black" aria-label="Black" aria-pressed="true"></button>
 <button type="button" data-colour="bone" aria-label="Bone" aria-pressed="false"></button>
@@ -78,12 +78,12 @@ main summary{cursor:pointer}
 <script>
 // 1degreenorth product: selected-colour ring + persistence, single size, add to cart.
 (function () {
-  var images = { black: 'regular-1degreenorth-black.webp', bone: 'regular-1degreenorth-bone.webp' };
+  var images = { black: ['regular-1degreenorth-black-v2.webp', '1degreenorth-models-black.webp'], bone: ['regular-1degreenorth-bone-v2.webp', '1degreenorth-models-bone.webp'] };
   var colour = 'black', size = '';
   var dots = [].slice.call(document.querySelectorAll('[data-colour]'));
-  var img = document.getElementById('gallery-img');
+  var gallery = document.getElementById('gallery');
   function applyColour() {
-    img.src = images[colour];
+    gallery.innerHTML = images[colour].map(function (src) { return '<img src="' + src + '" alt="Regular Tee x 1degreenorth">'; }).join(''); gallery.scrollLeft = 0;
     dots.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.colour === colour); });
   }
   dots.forEach(function (b) {
@@ -127,8 +127,8 @@ main summary{cursor:pointer}
     var items = cart();
     var name = 'Regular Tee x 1degreenorth - ' + colour + ' - ' + size;
     var item = items.find(function (i) { return i.name === name; });
-    if (item) { item.qty = (item.qty || 0) + 1; item.colour = colour; item.size = size; item.image = images[colour]; item.price = 39; }
-    else items.push({ name: name, price: 39, qty: 1, colour: colour, size: size, image: images[colour] });
+    if (item) { item.qty = (item.qty || 0) + 1; item.colour = colour; item.size = size; item.image = images[colour][0]; item.price = 39; }
+    else items.push({ name: name, price: 39, qty: 1, colour: colour, size: size, image: images[colour][0] });
     try { localStorage.setItem('north-cart', JSON.stringify(items)); } catch (e) {}
     cart();
     sel.textContent = 'Added to Cart - ' + size;
