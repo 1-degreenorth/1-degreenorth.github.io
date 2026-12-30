@@ -84,8 +84,8 @@
       var items = cart();
       var name = 'Back Graphic (Wordmark) - ' + colour + ' - ' + size;
       var item = items.find(function (i) { return i.name === name; });
-      if (item) item.qty = (item.qty || 0) + 1;
-      else items.push({ name: name, price: 49, qty: 1 });
+      var image = colour === 'bone' ? 'wordmark-bone-1.webp' : 'wordmark-black-front-white-v2.webp'; if (item) { item.qty = (item.qty || 0) + 1; item.colour = colour; item.size = size; item.image = image; }
+      else items.push({ name: name, price: 49, qty: 1, colour: colour, size: size, image: image });
       try { localStorage.setItem('north-cart', JSON.stringify(items)); } catch (e) {}
       cart();
       sel.textContent = 'Added to Cart - ' + size;
