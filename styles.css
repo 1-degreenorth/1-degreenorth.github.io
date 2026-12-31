@@ -89,7 +89,7 @@ input,select,textarea,button{max-width:100%}
 table{max-width:100%}
 @media(max-width:900px){
 .north-marquee{font-size:10.5px!important;padding:3px 0!important}
-.site-header,.topbar{position:static!important;top:auto!important;display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;align-items:center;gap:6px!important;width:100%;max-width:100%;margin:0!important;padding:10px calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px))!important}
+.site-header,.topbar{position:relative!important;top:auto!important;display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;align-items:center;gap:6px!important;width:100%;max-width:100%;margin:0!important;padding:10px calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px))!important}
 .menu-btn{display:block;width:28px;min-width:28px;padding:2px}
 .wordmark{font-size:clamp(14px,4.3vw,19px)!important;letter-spacing:.06em!important;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left!important}
 .util{display:flex!important;align-items:center;justify-content:flex-end;gap:7px!important;min-width:0;flex:0 1 auto;padding-right:5px}
