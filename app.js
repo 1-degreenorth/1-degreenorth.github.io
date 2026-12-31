@@ -43,7 +43,7 @@ document.querySelectorAll('[data-locale]').forEach(s=>s.value=code);
 document.querySelectorAll('[data-locale-flag]').forEach(e=>e.textContent=loc.flag);
 document.querySelectorAll('[data-language]').forEach(s=>{s.innerHTML='';[['en','🇬🇧 Eng','🇬🇧 English'],['ms','🇲🇾 Mal','🇲🇾 Bahasa'],['th','🇹🇭 Tha','🇹🇭 ไทย'],['vi','🇻🇳 Vie','🇻🇳 Tiếng Việt'],['id','🇮🇩 Ind','🇮🇩 Indonesia'],['tl','🇵🇭 Tag','🇵🇭 Tagalog'],['ja','🇯🇵 Jap','🇯🇵 日本語'],['ko','🇰🇷 Kor','🇰🇷 한국어']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o);});const manualLang=['en','ms','th','vi','id','tl','ja','ko'].includes(localStorage.getItem('north-language'))?localStorage.getItem('north-language'):null;s.value=(manualLang&&[...s.options].some(o=>o.value===manualLang))?manualLang:loc.langCode;});
 if(!keepCurrency){currency=loc.currency;localStorage.setItem('north-currency',currency);localStorage.setItem('north-currency-manual','1');}else{currency=localStorage.getItem('north-currency')||loc.currency;}applyCurrency();const manualLang=['en','ms','th','vi','id','tl','ja','ko'].includes(localStorage.getItem('north-language'))?localStorage.getItem('north-language'):null;translatePage(manualLang||loc.langCode);syncDropdowns();}
-document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>applyLocale(s.value)));
+document.querySelectorAll('[data-locale]').forEach(s=>s.addEventListener('change',()=>{if(location.pathname.indexOf('checkout')<0)applyLocale(s.value);}));
 document.querySelectorAll('[data-language]').forEach(s=>s.addEventListener('change',()=>{localStorage.setItem('north-language',s.value);var __lc={ms:'MY',th:'TH',vi:'VN',id:'ID',tl:'PH',ja:'JP',ko:'KR'};if(__lc[s.value]){applyLocale(__lc[s.value]);}else if(s.value==='en'){currency='USD';localStorage.setItem('north-currency','USD');localStorage.setItem('north-currency-manual','1');applyCurrency();renderCart();if(typeof syncDropdowns==='function')syncDropdowns();window.dispatchEvent(new Event('north-currency-change'));}document.querySelectorAll('[data-language]').forEach(x=>x.value=s.value);translatePage(s.value);}));
 document.querySelectorAll('[data-show-password]').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.showPassword);if(!input)return;input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?tr('Show'):tr('Hide');}));
 updateCount();
@@ -61,7 +61,7 @@ const __lang=localStorage.getItem('north-language');const __manual=localStorage.
     if(lastDetected!==code&&!localStorage.getItem('north-language')&&localStorage.getItem('north-currency-manual')!=='1')applyLocale(code,true);
   }
   // IP country is the primary signal; device timezone is the fallback if lookup fails.
-  fetch('https://ipwho.is/',{cache:'no-store'}).then(r=>r.json()).then(d=>useDetected(d&&d.country_code)).catch(()=>useDetected(tzMap[tz]));
+  if(location.pathname.indexOf('checkout')>-1)return;fetch('https://ipwho.is/',{cache:'no-store'}).then(r=>r.json()).then(d=>useDetected(d&&d.country_code)).catch(()=>useDetected(tzMap[tz]));
   setTimeout(()=>{if(!localStorage.getItem('north-detected-country'))useDetected(tzMap[tz]);},3500);
 })();
 
