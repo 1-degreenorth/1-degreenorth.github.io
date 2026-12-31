@@ -1,0 +1,22 @@
+name: iosfix16b
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          s='<style id="iosfix16-home">html body .topbar .wordmark{font-family:Montserrat,sans-serif!important;font-weight:600!important;font-size:clamp(24px,3.4vw,38px)!important;letter-spacing:.14em!important;text-transform:uppercase!important;white-space:nowrap!important;text-align:left!important;justify-self:start!important}@media(max-width:900px){html body .topbar .wordmark{font-size:clamp(17px,5vw,21px)!important;font-weight:700!important;letter-spacing:.12em!important;margin-left:8px!important}}</style>'
+          p=pathlib.Path('index.html');t=p.read_text()
+          if 'iosfix16-home' not in t:p.write_text(t.replace('</body>',s+'</body>',1))
+          PY
+          rm .github/workflows/iosfix16b.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "iosfix16: homepage logo inline (no styles.css on home)"
+          git push
