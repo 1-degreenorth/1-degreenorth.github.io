@@ -1,0 +1,17 @@
+name: iosfix12-cache-bust
+on: push
+permissions:
+  contents: write
+jobs:
+  bust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's/iosfix10/iosfix12/g; s/iosfix11/iosfix12/g' *.html styles.css app.js
+          rm .github/workflows/iosfix12.yml
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'iosfix12: cache-bust all pages'
+          git push
