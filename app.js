@@ -60,6 +60,7 @@ const __lang=localStorage.getItem('north-language');const __manual=localStorage.
     // Same country as last visit: respect any manual choice the visitor made.
     if(lastDetected!==code&&!localStorage.getItem('north-language')&&localStorage.getItem('north-currency-manual')!=='1')applyLocale(code,true);
   }
+(function(){function r(){if(document.body)document.body.style.opacity='1';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',r,{once:true});else r();})();
   // IP country is the primary signal; device timezone is the fallback if lookup fails.
   if(location.pathname.indexOf('checkout')>-1)return;fetch('https://ipwho.is/',{cache:'no-store'}).then(r=>r.json()).then(d=>useDetected(d&&d.country_code)).catch(()=>useDetected(tzMap[tz]));
   setTimeout(()=>{if(!localStorage.getItem('north-detected-country'))useDetected(tzMap[tz]);},3500);
