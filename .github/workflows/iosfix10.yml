@@ -1,0 +1,31 @@
+name: iosfix10
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          css = 'html.gsa-ios body{padding:0!important;margin:0!important}html.gsa-ios .announce,html.gsa-ios .north-marquee{position:static!important;top:auto!important;margin:0!important}html.gsa-ios .announce{padding-top:7px!important}html.gsa-ios .topbar,html.gsa-ios header,html.gsa-ios .site-header{position:relative!important;top:auto!important;margin-top:0!important}'
+          rule = '<style>/* iosfix10: GSA/iOS WebView only - no sticky, no offset, scrolls away */' + css + '</style>'
+          for p in pathlib.Path('.').glob('*.html'):
+              s = p.read_text()
+              s = s.replace('iosfix8', 'iosfix10').replace('iosfix9', 'iosfix10')
+              if 'iosfix10: GSA' not in s:
+                  s = s.replace('</body>', rule + '\n</body>', 1) if '</body>' in s else s + rule
+              p.write_text(s)
+              print(p)
+          c = pathlib.Path('styles.css')
+          if c.exists() and 'iosfix10: GSA' not in c.read_text():
+              c.write_text(c.read_text() + '\n/* iosfix10: GSA/iOS WebView only - no sticky, no offset, scrolls away */' + css + '\n')
+          PY
+          rm .github/workflows/iosfix10.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "iosfix10: GSA static header on all pages"
+          git push
