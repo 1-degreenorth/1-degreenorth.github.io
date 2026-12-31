@@ -99,7 +99,7 @@ table{max-width:100%}
 .util .icon-link svg{width:20px!important;height:20px!important}
 .cart-count{right:-5px!important;top:-7px!important}
 .main-nav,.nav{max-width:100%}
-.main-nav.open,.nav.open{left:0!important;right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+.main-nav.open,.nav.open{position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box;background:#fff!important;color:#111!important;z-index:60!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:8px 16px!important;border-bottom:1px solid #e6e2dc}.main-nav.open a,.nav.open a{padding:10px 0!important}.language [role=listbox]{position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;background:#fff!important;color:#111!important;z-index:70!important;min-width:180px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
 .cover{width:100%;max-width:100%;overflow:hidden}
 .cover img{max-width:100%}
 .cover-copy{max-width:100%;padding-left:18px!important;padding-right:18px!important}
