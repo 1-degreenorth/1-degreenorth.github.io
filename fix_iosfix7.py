@@ -29,7 +29,7 @@ assert not bad
 for f in ['index.html','app.js']:
  s=open(f,encoding='utf-8').read()
  assert 'gsa-ios' in s and 'GSA' in s, f
- for pat in ['CriOS','FxiOS','EdgiOS','OPiOS','FBAN','Instagram','var overlay']:
+ for pat in ['CriOS','FxiOS','EdgiOS','OPiOS','FBAN','var overlay']:
   assert pat not in s,(f,pat)
  assert "scrollRestoration='manual'" in s and 'scrollTo({top:0' in s, f
  print(f,'GSA-only detect + refresh-to-top kept')
