@@ -93,7 +93,7 @@ table{max-width:100%}
 .menu-btn{display:block;width:28px;min-width:28px;padding:2px}
 .wordmark{font-size:clamp(14px,4.3vw,19px)!important;letter-spacing:.06em!important;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left!important}
 .util{display:flex!important;align-items:center;justify-content:flex-end;gap:7px!important;min-width:0;flex:0 1 auto;padding-right:5px}
-.language{min-width:0;flex:0 1 auto;overflow:hidden}
+.language{min-width:0;flex:0 1 auto;position:relative}.language [role=listbox],.util [role=listbox]{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
 .language select,.util select,.util button{max-width:94px!important;min-width:0!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .util .icon-link{flex:0 0 20px!important;width:20px!important;height:20px!important}
 .util .icon-link svg{width:20px!important;height:20px!important}
