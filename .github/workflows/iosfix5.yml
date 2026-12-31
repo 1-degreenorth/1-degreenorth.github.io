@@ -1,0 +1,16 @@
+name: iosfix5
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fix_iosfix5.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "iosfix5: iOS toolbar spacer, refresh top, currency default" || exit 0
+          git push
