@@ -1,0 +1,37 @@
+name: iosfix18-fix7
+on:
+  push:
+    paths:
+      - .github/workflows/iosfix18-fix7.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strengthen inner page panel offset
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          root = pathlib.Path('.')
+          p = root / 'app.js'
+          a = p.read_text(encoding='utf-8')
+          a = a.replace('html body .ndd.ndd-lang .ndd-panel{transform:translateX(-32px)!important}', 'html body .ndd.ndd-lang.ndd-lang .ndd-panel{transform:translateX(-32px)!important}')
+          p.write_text(a, encoding='utf-8')
+          for f in sorted(root.glob('*.html')):
+              h = f.read_text(encoding='utf-8')
+              h2 = h.replace('app.js?v=iosfix18e', 'app.js?v=iosfix18f').replace('styles.css?v=iosfix18e', 'styles.css?v=iosfix18f')
+              if h2 != h:
+                  f.write_text(h2, encoding='utf-8')
+          os.remove(root / '.github/workflows/iosfix18-fix7.yml')
+          print('done')
+          PY
+          node --check app.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "iosfix18: strengthen inner page panel offset"
+          git push
