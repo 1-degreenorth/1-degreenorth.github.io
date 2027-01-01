@@ -1,0 +1,59 @@
+name: iosfix17c
+on:
+  push:
+    paths:
+      - .github/workflows/iosfix17c.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static bars in HTML for iOS Safari, sticky nav
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          root = pathlib.Path('.')
+          css = '''<style id="iosfix17-bars">html body .north17-wrap.north17-wrap{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}html body .north17-white.north17-white{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;margin:0!important;padding:6px 8px!important;box-sizing:border-box!important;background:#fff!important;color:#111!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;font-family:Montserrat,Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:.14em!important}html body .north17-black.north17-black{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;margin:0!important;padding:5px 0!important;box-sizing:border-box!important;background:#111!important;color:#fff!important;overflow:hidden!important;white-space:nowrap!important;font-family:Montserrat,Arial,sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.35!important}html body .north17-track{display:flex!important;width:max-content!important;max-width:none!important;margin:0!important;padding:0!important;animation:north17move 30s linear infinite!important}html body .north17-group{display:flex!important;flex:0 0 auto!important;margin:0!important;padding:0!important}html body .north17-item{display:inline-block!important;flex:0 0 auto!important;margin:0!important;padding:0 56px 0 0!important;white-space:nowrap!important}@keyframes north17move{from{transform:translateX(0)}to{transform:translateX(-50%)}}html body header.site-header,html body .topbar,html body .north17-nav{position:-webkit-sticky!important;position:sticky!important;top:0!important;margin-top:0!important;overflow:visible!important;z-index:1000!important}@media(max-width:640px){html body .north17-white.north17-white{font-size:9.5px!important;letter-spacing:.09em!important;padding:5px 4px!important}html body .north17-black.north17-black{font-size:10.5px!important;padding:4px 0!important}}</style>'''
+          msg = 'Sign up and get 10% off your first order. Code: FIRST10. Only applicable to first time sign up user'
+          item = '<span class="north17-item">' + msg + '</span>'
+          item_h = '<span class="north17-item" aria-hidden="true">' + msg + '</span>'
+          black = '<div class="north17-black"><div class="north17-track"><div class="north17-group">' + item + item_h + '</div><div class="north17-group" aria-hidden="true">' + item_h + item_h + '</div></div></div>'
+          white = '<div class="north17-white">DESIGNED AT 1\u00b0 NORTH \u2014 COMING 2027 \u00b7 ASIA FIRST</div>'
+          for f in sorted(root.glob('*.html')):
+              h = f.read_text(encoding='utf-8')
+              orig = h
+              if 'iosfix17-bars' not in h and '</head>' in h:
+                  h = h.replace('</head>', css + '</head>', 1)
+              if 'north17-wrap' not in h:
+                  bars = '<div class="north17-wrap">' + white + (black if f.name == 'index.html' else '') + '</div>'
+                  m = None
+                  if f.name == 'index.html':
+                      m = re.search(r'<section[^>]*class="[^"]*cover', h) or re.search(r'<div[^>]*class="[^"]*topbar', h)
+                  else:
+                      m = re.search(r'<header[^>]*class="[^"]*site-header', h) or re.search(r'<header[ >]', h)
+                  assert m, f.name
+                  h = h[:m.start()] + bars + h[m.start():]
+              h = h.replace('v=iosfix17b', 'v=iosfix17c').replace('v=iosfix17"', 'v=iosfix17c"')
+              if h != orig:
+                  f.write_text(h, encoding='utf-8')
+          p = root / 'app.js'
+          s = p.read_text(encoding='utf-8')
+          s = s.replace("st.textContent='html,body{overflow-x:clip!important}'", "st.textContent=''")
+          s = s.replace('@media(max-width:640px){.north17-white{', '@media(max-width:640px){html body .north17-white.north17-white{')
+          s = s.replace('}.north17-black{font-size:10.5px', '}html body .north17-black.north17-black{font-size:10.5px')
+          old = "if(document.querySelector('.north17-wrap'))return;"
+          new = "var ex=document.querySelector('.north17-wrap');if(ex){var n0=document.querySelector('header.site-header,.topbar,header');if(n0){n0.classList.add('north17-nav');if(location.pathname==='/'||location.pathname.indexOf('index.html')>-1){document.body.insertBefore(ex,document.body.firstChild);document.body.insertBefore(n0,ex.nextSibling);}}return;}"
+          assert old in s
+          s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
+          os.remove(root / '.github/workflows/iosfix17c.yml')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "iosfix17c: static top bars for iOS Safari, nav sticky top 0"
+          git push
