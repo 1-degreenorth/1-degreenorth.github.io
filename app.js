@@ -76,12 +76,12 @@ const __lang=localStorage.getItem('north-language');const __manual=localStorage.
 
 /* iosfix17: restore static top bars above sticky navigation */
 (function(){try{
-if(document.querySelector('.north17-wrap'))return;
+var ex=document.querySelector('.north17-wrap');if(ex){var n0=document.querySelector('header.site-header,.topbar,header');if(n0){n0.classList.add('north17-nav');if(location.pathname==='/'||location.pathname.indexOf('index.html')>-1){document.body.insertBefore(ex,document.body.firstChild);document.body.insertBefore(n0,ex.nextSibling);}}return;}
 var nav=document.querySelector('header.site-header,.topbar,header');
 if(!nav||!nav.parentNode)return;
 var home=/^\/(index\.html)?$/.test(location.pathname);
 var st=document.createElement('style');st.id='iosfix17';
-st.textContent='html,body{overflow-x:clip!important}'
+st.textContent=''
 +'html body .north17-wrap.north17-wrap{visibility:visible!important;opacity:1!important;height:auto!important;position:static!important;display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}'
 +'html body .north17-white.north17-white{visibility:visible!important;opacity:1!important;position:static!important;display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:6px 8px!important;box-sizing:border-box!important;background:#fff!important;color:#111!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;font-family:Montserrat,Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:.14em!important;text-transform:uppercase!important}'
 +'html body .north17-black.north17-black{visibility:visible!important;opacity:1!important;position:static!important;display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:5px 0!important;box-sizing:border-box!important;background:#111!important;color:#fff!important;overflow:hidden!important;white-space:nowrap!important;font-family:Montserrat,Arial,sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:.02em!important}'
@@ -90,7 +90,7 @@ st.textContent='html,body{overflow-x:clip!important}'
 +'.north17-item{display:inline-block!important;flex:0 0 auto!important;margin:0!important;padding:0 56px 0 0!important;white-space:nowrap!important}'
 +'@keyframes north17move{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
 +'html body .topbar.north17-nav,html body header.site-header.north17-nav,html body .north17-nav{position:-webkit-sticky!important;position:sticky!important;top:0!important;margin-top:0!important;overflow:visible!important;z-index:1000!important}'
-+'@media(max-width:640px){.north17-white{font-size:9.5px!important;letter-spacing:.09em!important;padding:5px 4px!important}.north17-black{font-size:10.5px!important;padding:4px 0!important}}';
++'@media(max-width:640px){html body .north17-white.north17-white{font-size:9.5px!important;letter-spacing:.09em!important;padding:5px 4px!important}html body .north17-black.north17-black{font-size:10.5px!important;padding:4px 0!important}}';
 document.head.appendChild(st);
 var wrap=document.createElement('div');wrap.className='north17-wrap';
 var white=document.createElement('div');white.className='north17-white';
