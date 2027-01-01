@@ -1,0 +1,42 @@
+name: iosfix17-fix2
+on:
+  push:
+    paths:
+      - .github/workflows/iosfix17-fix2.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Homepage nav sticks whole page below static bars
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          root = pathlib.Path('.')
+          p = root / 'app.js'
+          s = p.read_text(encoding='utf-8')
+          a = "if(home){document.body.insertBefore(wrap,document.body.firstChild);}else{nav.parentNode.insertBefore(wrap,nav);}"
+          b = "if(home){document.body.insertBefore(wrap,document.body.firstChild);document.body.insertBefore(nav,wrap.nextSibling);}else{nav.parentNode.insertBefore(wrap,nav);}"
+          assert a in s
+          p.write_text(s.replace(a,b,1), encoding='utf-8')
+          idx = root / 'index.html'
+          t = idx.read_text(encoding='utf-8')
+          a2 = '.topbar{position:fixed!important'
+          assert a2 in t
+          idx.write_text(t.replace(a2,'.topbar{position:sticky!important',1), encoding='utf-8')
+          for f in root.glob('*.html'):
+              h = f.read_text(encoding='utf-8')
+              n = h.replace('app.js?v=iosfix17"','app.js?v=iosfix17b"')
+              if n != h:
+                  f.write_text(n, encoding='utf-8')
+          os.remove(root / '.github/workflows/iosfix17-fix2.yml')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "iosfix17: static bars, navigation sticks top 0"
+          git push
