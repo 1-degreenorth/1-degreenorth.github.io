@@ -1,0 +1,42 @@
+name: iosfix18-fix3
+on:
+  push:
+    paths:
+      - .github/workflows/iosfix18-fix3.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inject language panel style from app.js on all pages
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          root = pathlib.Path('.')
+          css = '@media(max-width:900px){html body .ndd.ndd-lang .ndd-panel{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 104px)!important;right:12px!important;left:auto!important;width:150px!important;min-width:0!important;max-width:min(150px,calc(100vw - 24px))!important;box-sizing:border-box!important;padding:6px!important;margin:0!important;transform:none!important}html body .ndd.ndd-lang .ndd-opt{font-size:12px!important;font-weight:400!important;line-height:1.3!important;padding:8px 10px!important;gap:8px!important;white-space:nowrap;justify-content:flex-start!important;overflow:visible!important}html body .ndd.ndd-lang .ndd-opt span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}html body .ndd.ndd-lang .ndd-opt[aria-selected="true"]{font-weight:400!important}}'
+          js = "/* iosfix18-lang3 */(function(){try{var s=document.createElement('style');s.id='iosfix18-lang3';s.textContent=" + repr(css).replace("'", '"') + ";(document.head||document.documentElement).appendChild(s);}catch(e){}})();\n"
+          p = root / 'app.js'
+          a = p.read_text(encoding='utf-8')
+          if 'iosfix18-lang3' not in a:
+              p.write_text(js + a, encoding='utf-8')
+          changed = 0
+          for f in sorted(root.glob('*.html')):
+              h = f.read_text(encoding='utf-8')
+              orig = h
+              h = h.replace('app.js?v=iosfix18', 'app.js?v=iosfix18b').replace('styles.css?v=iosfix18', 'styles.css?v=iosfix18b')
+              if h != orig:
+                  f.write_text(h, encoding='utf-8')
+                  changed += 1
+              print(f.name, 'lang2', h.count('iosfix18-lang2'), 'app18b', h.count('app.js?v=iosfix18b'))
+          os.remove(root / '.github/workflows/iosfix18-fix3.yml')
+          print('html changed', changed)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "iosfix18: language panel style on all pages"
+          git push
