@@ -104,7 +104,7 @@ for(var g=0;g<2;g++){var grp=document.createElement('div');grp.className='north1
 for(var i=0;i<2;i++){var it=document.createElement('span');it.className='north17-item';it.textContent=msg;if(g||i)it.setAttribute('aria-hidden','true');grp.appendChild(it);}
 track.appendChild(grp);}
 black.appendChild(track);wrap.appendChild(black);}
-if(home){document.body.insertBefore(wrap,document.body.firstChild);}else{nav.parentNode.insertBefore(wrap,nav);}
+if(home){document.body.insertBefore(wrap,document.body.firstChild);document.body.insertBefore(nav,wrap.nextSibling);}else{nav.parentNode.insertBefore(wrap,nav);}
 nav.classList.add('north17-nav');
 var a=nav.parentElement;
 while(a&&a!==document.body&&a!==document.documentElement){a.style.setProperty('overflow','visible','important');a=a.parentElement;}
