@@ -1,0 +1,38 @@
+name: iosfix17-fix
+on:
+  push:
+    paths:
+      - .github/workflows/iosfix17-fix.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Homepage bars above hero, sticky nav wins
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          p = pathlib.Path('app.js')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+            ("'.north17-wrap{", "'html body .north17-wrap.north17-wrap{visibility:visible!important;opacity:1!important;height:auto!important;"),
+            ("'.north17-white{", "'html body .north17-white.north17-white{visibility:visible!important;opacity:1!important;"),
+            ("'.north17-black{", "'html body .north17-black.north17-black{visibility:visible!important;opacity:1!important;"),
+            ("'.north17-nav{position", "'html body .topbar.north17-nav,html body header.site-header.north17-nav,html body .north17-nav{position"),
+            ("nav.parentNode.insertBefore(wrap,nav);", "if(home){document.body.insertBefore(wrap,document.body.firstChild);}else{nav.parentNode.insertBefore(wrap,nav);}"),
+          ]
+          for a,b in pairs:
+              assert a in s, a
+              s = s.replace(a,b,1)
+          p.write_text(s, encoding='utf-8')
+          os.remove('.github/workflows/iosfix17-fix.yml')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "iosfix17: homepage bars above hero, nav sticks top 0"
+          git push
